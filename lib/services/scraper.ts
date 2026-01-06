@@ -1,9 +1,13 @@
 import axios from 'axios'
 import * as cheerio from 'cheerio'
-import puppeteer from 'puppeteer'
+// Puppeteer temporarily disabled - requires Chrome download
+// import puppeteer from 'puppeteer'
 import pdfParse from 'pdf-parse'
 import { extractEmailFromText, extractPhoneFromText, isWithinYears, sleep } from '../utils'
 import { prisma } from '../db'
+
+// Type placeholder for puppeteer when not installed
+type Browser = any
 
 export interface ScraperConfig {
   subjectId: string
@@ -28,7 +32,7 @@ export interface ScrapedArticle {
 }
 
 export class ResearchScraper {
-  private browser: puppeteer.Browser | null = null
+  private browser: Browser | null = null
   private jobId: string
 
   constructor(jobId: string) {
@@ -36,10 +40,12 @@ export class ResearchScraper {
   }
 
   async initialize() {
-    this.browser = await puppeteer.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
-    })
+    // Puppeteer temporarily disabled - requires Chrome download
+    console.warn('Puppeteer not available - browser-based scraping disabled')
+    // this.browser = await puppeteer.launch({
+    //   headless: true,
+    //   args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    // })
   }
 
   async cleanup() {
